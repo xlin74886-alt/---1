@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI诊断功能测试</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            background: #f9fafb;
+        }
+        .test-section h3 {
+            color: #374151;
+            margin-top: 0;
+        }
+        .button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            transition: background-color 0.2s;
+        }
+        .button:hover {
+            background: #1d4ed8;
+        }
+        .button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        .success {
+            background: #10b981;
+        }
+        .success:hover {
+            background: #059669;
+        }
+        .warning {
+            background: #f59e0b;
+        }
+        .warning:hover {
+            background: #d97706;
+        }
+        .data-display {
+            background: #1f2937;
+            color: #f3f4f6;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .status.loading {
+            background: #dbeafe;
+            border: 1px solid #3b82f6;
+            color: #1e40af;
+        }
+        .status.success {
+            background: #d1fae5;
+            border: 1px solid #10b981;
+            color: #065f46;
+        }
+        .status.error {
+            background: #fee2e2;
+            border: 1px solid #ef4444;
+            color: #991b1b;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #374151;
+        }
+        .form-group select {
+            width: 200px;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI诊断功能测试工具</h1>
+        
+        <!-- 测试配置 -->
+        <div class="test-section">
+            <h3>📋 测试配置</h3>
+            <div class="form-group">
+                <label for="turbineSelect">选择风机:</label>
+                <select id="turbineSelect">
+                    <option value="F01">F01 - 风机1</option>
+                    <option value="F02">F02 - 风机2</option>
+                    <option value="F03">F03 - 风机3</option>
+                    <option value="F04">F04 - 风机4</option>
+                    <option value="F05">F05 - 风机5</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="backendUrl">后端地址:</label>
+                <input type="text" id="backendUrl" value="/api/ai-diagnosis" style="width: 300px; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px;">
+            </div>
+        </div>
+
+        <!-- 快速测试按钮 -->
+        <div class="test-section">
+            <h3>🚀 快速测试</h3>
+            <button class="button success" onclick="testWithMockData()">
+                📊 模拟数据测试
+            </button>
+            <button class="button" onclick="testRealRequest()">
+                🌐 真实请求测试
+            </button>
+            <button class="button warning" onclick="showCurrentData()">
+                📸 查看当前数据快照
+            </button>
+            <button class="button" onclick="clearResults()">
+                🧹 清空结果
+            </button>
+        </div>
+
+        <!-- 状态显示 -->
+        <div class="test-section">
+            <h3>📊 测试状态</h3>
+            <div id="testStatus" class="status">
+                🔄 等待测试...
+            </div>
+        </div>
+
+        <!-- 数据快照显示 -->
+        <div class="test-section">
+            <h3>📸 数据快照</h3>
+            <div id="dataSnapshot" class="data-display">
+点击"查看当前数据快照"查看模拟的风机数据...
+            </div>
+        </div>
+
+        <!-- 请求详情 -->
+        <div class="test-section">
+            <h3>📤 请求详情</h3>
+            <div id="requestDetails" class="data-display">
+请求详情将在这里显示...
+            </div>
+        </div>
+
+        <!-- 响应结果 -->
+        <div class="test-section">
+            <h3>📥 响应结果</h3>
+            <div id="responseResults" class="data-display">
+响应结果将在这里显示...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取当前风机数据快照（模拟）
+        function getCurrentFanDataSnapshot() {
+            const turbineId = document.getElementById('turbineSelect').value;
+            const timestamp = new Date().toISOString();
+            
+            return {
+                // 元数据
+                turbine_id: turbineId,
+                snapshot_time: timestamp,
+                data_source: "test_page_snapshot",
+                
+                // 基本运行参数
+                status: '并网发电',
+                power_output: 1450.0 + Math.random() * 100,
+                wind_speed: 8.2 + Math.random() * 2,
+                vibration: 0.7 + Math.random() * 0.3,
+                temperature: 45.0 + Math.random() * 5,
+                speed: 20.0 + Math.random() * 2,
+                
+                // 6个设备状态
+                pitch_system_status: '正常',
+                yaw_system_status: '正常',
+                main_bearing_status: '预警',
+                gearbox_status: '正常',
+                generator_status: Math.random() > 0.7 ? '故障' : '正常',
+                converter_status: '正常',
+                
+                // 6个设备温度
+                pitch_system_temp: 42.0 + Math.random() * 5,
+                yaw_system_temp: 39.0 + Math.random() * 5,
+                main_bearing_temp: 55.0 + Math.random() * 5,
+                gearbox_temp: 48.0 + Math.random() * 5,
+                generator_temp: 47.0 + Math.random() * 5,
+                converter_temp: 43.0 + Math.random() * 5,
+                
+                // 3个风扇状态
+                fan1_status: '正常',
+                fan2_status: '正常',
+                fan3_status: '预警'
+            };
+        }
+
+        // 显示当前数据快照
+        function showCurrentData() {
+            const data = getCurrentFanDataSnapshot();
+            document.getElementById('dataSnapshot').textContent = JSON.stringify(data, null, 2);
+            updateStatus('📸 数据快照已生成', 'success');
+        }
+
+        // 模拟数据测试
+        function testWithMockData() {
+            updateStatus('🔧 使用模拟数据进行测试...', 'loading');
+            
+            const mockResponse = {
+                turbine_id: document.getElementById('turbineSelect').value,
+                analysis_time: new Date().toISOString(),
+                ai_diagnosis: [
+                    {
+                        title: "主轴承温度偏高",
+                        desc: "检测到主轴承温度为55.0℃，高于正常值（<50℃），建议进行检查。",
+                        severity: "warning",
+                        confidence: 0.85,
+                        device_name: "主轴承"
+                    },
+                    {
+                        title: "发电机运行状态异常",
+                        desc: "发电机状态显示异常，可能存在潜在问题。",
+                        severity: "info",
+                        confidence: 0.72,
+                        device_name: "发电机"
+                    }
+                ],
+                recommendations: [
+                    {
+                        title: "主轴承保养",
+                        desc: "建议对主轴承进行润滑保养，检查轴承磨损情况。",
+                        priority: "high",
+                        estimated_time: "2小时",
+                        device_name: "主轴承"
+                    },
+                    {
+                        title: "发电机检查",
+                        desc: "建议对发电机进行详细检查，确保运行稳定。",
+                        priority: "medium",
+                        estimated_time: "1小时",
+                        device_name: "发电机"
+                    }
+                ],
+                health_percentage: 75,
+                problem_count: 2,
+                alert_count: 1,
+                current_status: "预警"
+            };
+
+            // 模拟网络延迟
+            setTimeout(() => {
+                document.getElementById('requestDetails').textContent = 
+                    '请求类型: 模拟数据测试\n' +
+                    '请求时间: ' + new Date().toISOString() + '\n' +
+                    '数据来源: 本地模拟\n' +
+                    '风机编号: ' + document.getElementById('turbineSelect').value;
+
+                document.getElementById('responseResults').textContent = JSON.stringify(mockResponse, null, 2);
+                updateStatus('✅ 模拟数据测试完成！AI诊断功能正常', 'success');
+            }, 1000);
+        }
+
+        // 真实请求测试
+        async function testRealRequest() {
+            const turbineId = document.getElementById('turbineSelect').value;
+            const baseUrl = document.getElementById('backendUrl').value;
+            const url = `${baseUrl}/${turbineId}`;
+            
+            updateStatus('🌐 发送真实请求到后端...', 'loading');
+            
+            try {
+                const dataSnapshot = getCurrentFanDataSnapshot();
+                
+                // 显示请求详情
+                document.getElementById('requestDetails').textContent = 
+                    `请求URL: ${url}\n` +
+                    `请求方法: POST\n` +
+                    `请求时间: ${new Date().toISOString()}\n` +
+                    `Content-Type: application/json\n` +
+                    `超时设置: 120秒\n\n` +
+                    `请求体:\n${JSON.stringify({ status_data: dataSnapshot }, null, 2)}`;
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        status_data: dataSnapshot
+                    }),
+                    signal: AbortSignal.timeout(120000) // 2分钟超时
+                });
+
+                const responseText = await response.text();
+                let responseData;
+                
+                try {
+                    responseData = JSON.parse(responseText);
+                } catch (e) {
+                    responseData = { raw_response: responseText };
+                }
+
+                // 显示响应结果
+                document.getElementById('responseResults').textContent = 
+                    `HTTP状态码: ${response.status} ${response.statusText}\n` +
+                    `响应时间: ${new Date().toISOString()}\n` +
+                    `响应头: ${JSON.stringify(Object.fromEntries(response.headers.entries()), null, 2)}\n\n` +
+                    `响应体:\n${JSON.stringify(responseData, null, 2)}`;
+
+                if (response.ok) {
+                    updateStatus(`✅ 真实请求成功！状态码: ${response.status}`, 'success');
+                } else {
+                    updateStatus(`❌ 请求失败！状态码: ${response.status} ${response.statusText}`, 'error');
+                }
+
+            } catch (error) {
+                document.getElementById('responseResults').textContent = 
+                    `请求失败:\n${error.message}\n\n` +
+                    `错误类型: ${error.name}\n` +
+                    `错误时间: ${new Date().toISOString()}`;
+
+                if (error.name === 'AbortError') {
+                    updateStatus('⏰ 请求超时（2分钟），可能后端处理时间较长', 'error');
+                } else if (error.message.includes('Failed to fetch')) {
+                    updateStatus('🌐 网络连接失败，请检查后端服务是否启动', 'error');
+                } else {
+                    updateStatus(`❌ 请求失败: ${error.message}`, 'error');
+                }
+            }
+        }
+
+        // 更新状态显示
+        function updateStatus(message, type) {
+            const statusEl = document.getElementById('testStatus');
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+        }
+
+        // 清空结果
+        function clearResults() {
+            document.getElementById('dataSnapshot').textContent = '点击"查看当前数据快照"查看模拟的风机数据...';
+            document.getElementById('requestDetails').textContent = '请求详情将在这里显示...';
+            document.getElementById('responseResults').textContent = '响应结果将在这里显示...';
+            updateStatus('🔄 结果已清空，等待测试...', '');
+        }
+
+        // 页面加载完成后自动显示数据快照
+        window.addEventListener('load', function() {
+            showCurrentData();
+            updateStatus('📋 测试工具已就绪，选择测试方式开始', 'success');
+        });
+    </script>
+</body>
+</html> 

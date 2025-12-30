@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>风机功率预测图表效果预览</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Microsoft YaHei', Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .header h1 {
+      color: #1e293b;
+      margin: 0 0 10px 0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    
+    .header p {
+      color: #64748b;
+      font-size: 16px;
+      margin: 0;
+    }
+    
+    .charts-section {
+      background: linear-gradient(135deg, #fafbfc 0%, #f8fafc 100%);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid #e8f0ff;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    
+    .charts-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #4e8cff, #34c7be, #f7b500);
+      border-radius: 12px 12px 0 0;
+    }
+    
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 2fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .chart-container {
+      background: white;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid #f1f5f9;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .chart-container:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .chart-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4e8cff, #2563eb);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .chart-container:hover::before {
+      opacity: 1;
+    }
+    
+    .chart-header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    
+    .chart-header h5 {
+      font-size: 16px;
+      color: #1e293b;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    
+    .chart-header i {
+      color: #4e8cff;
+      font-size: 16px;
+    }
+    
+    .chart-description {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+    
+    .chart-wrapper {
+      position: relative;
+      background: #fafbfc;
+      border-radius: 8px;
+      padding: 8px;
+      overflow: hidden;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .accuracy-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+    
+    .accuracy-details {
+      width: 100%;
+    }
+    
+    .accuracy-metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    
+    .accuracy-metric:last-child {
+      border-bottom: none;
+    }
+    
+    .metric-label {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    
+    .metric-value {
+      font-size: 12px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    
+    .demo-notice {
+      background: linear-gradient(135deg, #e8f0ff 0%, #d4e7ff 100%);
+      border: 1px solid #b3d4ff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .demo-notice i {
+      color: #4e8cff;
+      font-size: 20px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    
+    .demo-notice p {
+      color: #4e8cff;
+      margin: 0;
+      font-weight: 600;
+    }
+    
+    .features-list {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    .features-list h3 {
+      color: #1e293b;
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    
+    .feature-item {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      border-left: 4px solid #4e8cff;
+    }
+    
+    .feature-item h4 {
+      color: #1e293b;
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .feature-item i {
+      color: #4e8cff;
+    }
+    
+    .feature-item p {
+      color: #64748b;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    
+    @media (max-width: 1024px) {
+      .charts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .chart-container:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-chart-area"></i> 风机功率预测图表效果预览</h1>
+      <p>专业的离线分析结果可视化展示</p>
+    </div>
+    
+    <div class="demo-notice">
+      <i class="fas fa-info-circle"></i>
+      <p>这是图表效果的静态预览，实际使用时将显示您的真实预测数据</p>
+    </div>
+    
+    <div class="charts-section">
+      <div class="charts-grid">
+        <!-- 功率对比柱状图 -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h5><i class="fas fa-chart-column"></i> 功率预测对比</h5>
+            <div class="chart-description">实时功率预测值对比分析</div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="powerComparisonChart" width="400" height="200"></canvas>
+          </div>
+        </div>
+        
+        <!-- 趋势线图表 -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h5><i class="fas fa-chart-line"></i> 功率预测趋势</h5>
+            <div class="chart-description">动态趋势线展示功率变化规律</div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="trendLineChart" width="400" height="200"></canvas>
+          </div>
+        </div>
+        
+        <!-- 精度环形图 -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h5><i class="fas fa-bullseye"></i> 模型精度</h5>
+            <div class="chart-description">AI预测模型准确率评估</div>
+          </div>
+          <div class="chart-wrapper accuracy-wrapper">
+            <canvas id="accuracyCircle" width="150" height="150"></canvas>
+            <div class="accuracy-details">
+              <div class="accuracy-metric">
+                <span class="metric-label">R² 决定系数</span>
+                <span class="metric-value">95.8%</span>
+              </div>
+              <div class="accuracy-metric">
+                <span class="metric-label">预测误差</span>
+                <span class="metric-value">4.2%</span>
+              </div>
+              <div class="accuracy-metric">
+                <span class="metric-label">置信水平</span>
+                <span class="metric-value">95%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="features-list">
+      <h3><i class="fas fa-star"></i> 图表特性</h3>
+      <div class="features-grid">
+        <div class="feature-item">
+          <h4><i class="fas fa-chart-bar"></i> 双柱状图对比</h4>
+          <p>蓝色柱子显示AI模型预测功率值，每个时间点并排显示，直观对比实际与预测数据</p>
+        </div>
+        <div class="feature-item">
+          <h4><i class="fas fa-chart-line"></i> 动态SVG趋势线</h4>
+          <p>预测功率趋势线采用虚线样式，具有流动动画效果，展示功率变化规律</p>
+        </div>
+        <div class="feature-item">
+          <h4><i class="fas fa-bullseye"></i> 精度环形图</h4>
+          <p>右侧显示预测精度圆环进度条，带有发光效果和详细的精度指标</p>
+        </div>
+        <div class="feature-item">
+          <h4><i class="fas fa-cog"></i> 完整坐标系</h4>
+          <p>Y轴自动缩放功率值(kW)，X轴智能时间标签，背景网格线清晰易读</p>
+        </div>
+        <div class="feature-item">
+          <h4><i class="fas fa-palette"></i> 视觉效果</h4>
+          <p>渐变背景、柱子动画、悬停交互、阴影效果，响应式设计适配不同屏幕</p>
+        </div>
+        <div class="feature-item">
+          <h4><i class="fas fa-magic"></i> 主题切换</h4>
+          <p>支持经典蓝色、清新绿色、优雅紫色三种主题色彩，可切换显示范围</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // 绘制功率对比柱状图演示
+    function drawDemoPowerChart() {
+      const canvas = document.getElementById('powerComparisonChart');
+      const ctx = canvas.getContext('2d');
+      
+      canvas.width = 400;
+      canvas.height = 200;
+      
+      const width = canvas.width;
+      const height = canvas.height;
+      const padding = { top: 30, right: 30, bottom: 40, left: 50 };
+      const chartWidth = width - padding.left - padding.right;
+      const chartHeight = height - padding.top - padding.bottom;
+      
+      // 清空画布
+      ctx.clearRect(0, 0, width, height);
+      
+      // 设置背景渐变
+      const bgGradient = ctx.createLinearGradient(0, 0, 0, height);
+      bgGradient.addColorStop(0, '#f8fafc');
+      bgGradient.addColorStop(1, '#f1f5f9');
+      ctx.fillStyle = bgGradient;
+      ctx.fillRect(0, 0, width, height);
+      
+      // 模拟数据
+      const data = [1800, 2200, 1900, 2400, 2100, 1700, 2300, 2000, 2500, 1600];
+      const maxPower = Math.max(...data);
+      
+      // 绘制网格线
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      
+      for (let i = 0; i <= 5; i++) {
+        const y = padding.top + (chartHeight / 5) * i;
+        ctx.beginPath();
+        ctx.moveTo(padding.left, y);
+        ctx.lineTo(padding.left + chartWidth, y);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      
+      // 绘制坐标轴
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padding.left, padding.top + chartHeight);
+      ctx.lineTo(padding.left + chartWidth, padding.top + chartHeight);
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.moveTo(padding.left, padding.top);
+      ctx.lineTo(padding.left, padding.top + chartHeight);
+      ctx.stroke();
+      
+      // 绘制柱状图
+      const barWidth = chartWidth / data.length * 0.6;
+      const barSpacing = chartWidth / data.length * 0.4;
+      
+      data.forEach((value, index) => {
+        const x = padding.left + (chartWidth / data.length) * index + barSpacing / 2;
+        const barHeight = (value / maxPower) * chartHeight;
+        const y = padding.top + chartHeight - barHeight;
+        
+        // 蓝色渐变柱子
+        const gradient = ctx.createLinearGradient(0, y, 0, y + barHeight);
+        gradient.addColorStop(0, '#4e8cff');
+        gradient.addColorStop(1, '#2563eb');
+        
+        ctx.fillStyle = gradient;
+        ctx.fillRect(x, y, barWidth, barHeight);
+        
+        // 阴影效果
+        ctx.shadowColor = 'rgba(78, 140, 255, 0.3)';
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetY = 2;
+        ctx.fillRect(x, y, barWidth, barHeight);
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        
+        // 顶部数值
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '10px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`${value}`, x + barWidth / 2, y - 5);
+      });
+      
+      // Y轴标签
+      ctx.fillStyle = '#64748b';
+      ctx.font = '12px Arial';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      
+      for (let i = 0; i <= 5; i++) {
+        const value = maxPower - (maxPower / 5) * i;
+        const y = padding.top + (chartHeight / 5) * i;
+        ctx.fillText(`${value.toFixed(0)}kW`, padding.left - 10, y);
+      }
+    }
+    
+    // 绘制趋势线图演示
+    function drawDemoTrendChart() {
+      const canvas = document.getElementById('trendLineChart');
+      const ctx = canvas.getContext('2d');
+      
+      canvas.width = 400;
+      canvas.height = 200;
+      
+      const width = canvas.width;
+      const height = canvas.height;
+      const padding = { top: 30, right: 30, bottom: 40, left: 50 };
+      const chartWidth = width - padding.left - padding.right;
+      const chartHeight = height - padding.top - padding.bottom;
+      
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+      
+      const data = [1800, 2100, 1900, 2300, 2000, 1700, 2400, 2200, 1800, 2100];
+      const maxPower = Math.max(...data);
+      const minPower = Math.min(...data);
+      const powerRange = maxPower - minPower;
+      
+      // 绘制网格
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      
+      for (let i = 0; i <= 5; i++) {
+        const y = padding.top + (chartHeight / 5) * i;
+        ctx.beginPath();
+        ctx.moveTo(padding.left, y);
+        ctx.lineTo(padding.left + chartWidth, y);
+        ctx.stroke();
+      }
+      
+      // 绘制趋势线
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 4]);
+      
+      ctx.beginPath();
+      data.forEach((value, index) => {
+        const x = padding.left + (chartWidth / (data.length - 1)) * index;
+        const y = padding.top + chartHeight - ((value - minPower) / powerRange) * chartHeight;
+        
+        if (index === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+      
+      // 绘制数据点
+      data.forEach((value, index) => {
+        const x = padding.left + (chartWidth / (data.length - 1)) * index;
+        const y = padding.top + chartHeight - ((value - minPower) / powerRange) * chartHeight;
+        
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.3)';
+        ctx.beginPath();
+        ctx.arc(x + 1, y + 1, 4, 0, 2 * Math.PI);
+        ctx.fill();
+        
+        ctx.fillStyle = '#3b82f6';
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, 2 * Math.PI);
+        ctx.fill();
+        
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(x, y, 1.5, 0, 2 * Math.PI);
+        ctx.fill();
+      });
+    }
+    
+    // 绘制精度环形图演示
+    function drawDemoAccuracyChart() {
+      const canvas = document.getElementById('accuracyCircle');
+      const ctx = canvas.getContext('2d');
+      
+      canvas.width = 150;
+      canvas.height = 150;
+      
+      const width = canvas.width;
+      const height = canvas.height;
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const radius = 50;
+      
+      ctx.clearRect(0, 0, width, height);
+      
+      const accuracy = 95.8;
+      const progressAngle = (accuracy / 100) * 2 * Math.PI;
+      
+      // 背景圆环
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+      ctx.stroke();
+      
+      // 进度圆环
+      const gradient = ctx.createConicGradient(-Math.PI / 2, centerX, centerY);
+      gradient.addColorStop(0, '#4e8cff');
+      gradient.addColorStop(0.5, '#3b82f6');
+      gradient.addColorStop(1, '#2563eb');
+      
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, -Math.PI / 2, -Math.PI / 2 + progressAngle);
+      ctx.stroke();
+      
+      // 中心文字
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 18px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${accuracy}%`, centerX, centerY - 3);
+      
+      ctx.fillStyle = '#64748b';
+      ctx.font = '10px Arial';
+      ctx.fillText('预测精度', centerX, centerY + 12);
+      
+      // 装饰点
+      const dotAngle = -Math.PI / 2 + progressAngle;
+      const dotX = centerX + Math.cos(dotAngle) * radius;
+      const dotY = centerY + Math.sin(dotAngle) * radius;
+      
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 6, 0, 2 * Math.PI);
+      ctx.fill();
+      
+      ctx.fillStyle = '#4e8cff';
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 3, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    
+    // 页面加载后绘制所有图表
+    window.addEventListener('load', function() {
+      drawDemoPowerChart();
+      drawDemoTrendChart();
+      drawDemoAccuracyChart();
+    });
+  </script>
+</body>
+</html> 

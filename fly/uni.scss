@@ -1,0 +1,146 @@
+/* 全局样式变量 */
+$primary-color: #3498db;
+$secondary-color: #2c3e50;
+$success-color: #27ae60;
+$warning-color: #f39c12;
+$danger-color: #e74c3c;
+$info-color: #17a2b8;
+
+$bg-color: #f8f9fa;
+$border-color: #dee2e6;
+$text-color: #333333;
+$text-light: #666666;
+$text-muted: #999999;
+
+/* 全局通用类 */
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.m-10 {
+  margin: 10rpx;
+}
+
+.m-20 {
+  margin: 20rpx;
+}
+
+.p-10 {
+  padding: 10rpx;
+}
+
+.p-20 {
+  padding: 20rpx;
+}
+
+.border-radius {
+  border-radius: 8rpx;
+}
+
+.shadow {
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 自定义按钮样式 */
+.btn-primary {
+  background-color: $primary-color;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 24rpx 48rpx;
+}
+
+.btn-success {
+  background-color: $success-color;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 24rpx 48rpx;
+}
+
+.btn-warning {
+  background-color: $warning-color;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 24rpx 48rpx;
+}
+
+.btn-danger {
+  background-color: $danger-color;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 24rpx 48rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background: white;
+  border-radius: 12rpx;
+  margin: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  border-bottom: 1px solid $border-color;
+  padding-bottom: 20rpx;
+  margin-bottom: 20rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: $text-color;
+}
+
+/* 列表样式 */
+.list-item {
+  padding: 24rpx;
+  border-bottom: 1px solid $border-color;
+  background: white;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+/* 状态颜色 */
+.status-success {
+  color: $success-color;
+}
+
+.status-warning {
+  color: $warning-color;
+}
+
+.status-danger {
+  color: $danger-color;
+}
+
+.status-info {
+  color: $info-color;
+} 

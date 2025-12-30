@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>单设备监控大屏</title>
+    <style>
+      :root{--primary:#00cfff;--primary-glow:rgba(0,207,255,.65);--bg:#0b223a;--panel-bg:rgba(0,35,70,.35)}
+      html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:"Microsoft YaHei",sans-serif;overflow:hidden}
+      /* 背景网格 */
+      body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(0deg,transparent 24%,rgba(255,255,255,.05) 25%,rgba(255,255,255,.05) 26%,transparent 27%,transparent 74%,rgba(255,255,255,.05) 75%,rgba(255,255,255,.05) 76%,transparent 77%,transparent),linear-gradient(90deg,transparent 24%,rgba(255,255,255,.05) 25%,rgba(255,255,255,.05) 26%,transparent 27%,transparent 74%,rgba(255,255,255,.05) 75%,rgba(255,255,255,.05) 76%,transparent 77%,transparent);background-size:60px 60px;pointer-events:none}
+      /* 顶部 */
+      #header{height:70px;background:linear-gradient(90deg,#014b7b 0%,#0194d4 50%,#014b7b 100%);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 2px 12px var(--primary-glow)}
+      #header h1{margin:0;font-size:26px;letter-spacing:3px;text-shadow:0 0 6px var(--primary)}
+      #partSelect{position:absolute;right:30px;top:50%;transform:translateY(-50%);padding:6px 14px;font-size:14px;border-radius:4px;border:1px solid var(--primary);background:#001c34;color:#fff;box-shadow:0 0 10px var(--primary-glow);outline:none}
+      #partSelect:hover{box-shadow:0 0 14px var(--primary-glow)}
+      /* 主体布局 */
+      #container{display:grid;grid-template-columns:520px 1fr 520px;height:calc(100% - 70px)}
+      .module{margin:10px;background:var(--panel-bg);border:1px solid var(--primary);border-radius:8px;backdrop-filter:blur(8px);box-shadow:0 0 18px var(--primary-glow);display:flex;flex-direction:column;overflow:hidden}
+      .module .title{position:relative;padding:8px 14px;font-size:15px;background:linear-gradient(90deg,rgba(1,148,212,.7) 0%,rgba(1,121,177,.7) 100%)}
+      .module .title::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--primary)}
+      .module .content{flex:1;padding:12px}
+      /* 中央3D区域 */
+      #center{position:relative}
+      #mainCanvas{width:100%;height:100%;display:block;box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
+    </style>
+  </head>
+  <body>
+    <div id="header">
+      <h1>单设备监控大屏</h1>
+      <select id="partSelect"></select>
+    </div>
+    <div id="container">
+      <!-- 左侧图表 -->
+      <div id="left">
+        <div class="module" style="height:520px"><div class="title">温度趋势</div><div class="content" id="tempChart"></div></div>
+        <div class="module" style="height:520px"><div class="title">电流趋势</div><div class="content" id="currentChart"></div></div>
+      </div>
+      <!-- 中央单设备 -->
+      <div id="center"><canvas id="mainCanvas"></canvas></div>
+      <!-- 右侧图表 -->
+      <div id="right">
+        <div class="module" style="height:520px"><div class="title">功率输出</div><div class="content" id="powerChart"></div></div>
+        <div class="module" style="height:520px"><div class="title">故障统计</div><div class="content" id="faultChart"></div></div>
+      </div>
+    </div>
+
+    <!-- 本地 ECharts UMD 版本 -->
+    <script src="./echarts.min.js"></script>
+
+    <script type="module">
+      import * as THREE from './three.module.js';
+      import { GLTFLoader } from './GLTFLoader.js';
+      import { DRACOLoader } from './DRACOLoader.js';
+
+      const echarts = window.echarts;
+
+      /* ---------- Three.js 单场景 ---------- */
+      const canvas=document.getElementById('mainCanvas');
+      const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.outputEncoding=THREE.sRGBEncoding;
+      renderer.toneMapping=THREE.ReinhardToneMapping;
+      renderer.toneMappingExposure=1.6;
+      renderer.physicallyCorrectLights=true;
+
+      const scene=new THREE.Scene();scene.background=new THREE.Color('#0b2b4a');
+      const camera=new THREE.PerspectiveCamera(45,canvas.clientWidth/canvas.clientHeight,0.1,1000);
+      camera.position.set(3,2,3);
+      scene.add(new THREE.HemisphereLight(0xffffff,0x233,5));
+      scene.add(new THREE.AmbientLight(0xffffff,2));
+      const dir=new THREE.DirectionalLight(0xffffff,6);dir.position.set(3,5,2);scene.add(dir);
+
+      const controlsModule=await import('./OrbitControls.js');
+      const controls=new controlsModule.OrbitControls(camera, renderer.domElement);controls.enableDamping=true;
+
+      const dracoLoader=new DRACOLoader();dracoLoader.setDecoderPath('./js/draco/');
+      const loader=new GLTFLoader();loader.setDRACOLoader(dracoLoader);
+
+      const PART_NAMES=['变桨系统','转子','主轴','齿轮箱','发电机','偏航电机'];
+      const partSelect=document.getElementById('partSelect');
+      PART_NAMES.forEach(n=>{const opt=document.createElement('option');opt.value=n;opt.textContent=n;partSelect.appendChild(opt);});
+
+      const partsMap={};let currentPart=null;
+
+      function findPart(root,target){let o=root.getObjectByName(target);if(o) return o;let r=null;root.traverse(p=>{if(!r&&p.name&&(p.name.includes(target)||target.includes(p.name))) r=p;});return r;}
+
+      loader.load('./models/equipment.glb',gltf=>{
+        const model=gltf.scene;model.scale.setScalar(0.00035);
+
+        PART_NAMES.forEach(name=>{
+          const src=findPart(model,name);
+          if(!src) return;
+          const clone=src.clone(true);
+          clone.visible=false;
+          clone.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial){o.material.metalness=0.9;o.material.roughness=0.25;o.material.envMapIntensity=1.3;}});
+          scene.add(clone);
+          const box=new THREE.Box3().setFromObject(clone);const center=box.getCenter(new THREE.Vector3());clone.position.sub(center);
+          if(!currentPart){ // 初始化第一个
+            currentPart=clone;clone.visible=true;
+            const size=box.getSize(new THREE.Vector3()).length();controls.target.set(0,0,0);camera.position.set(0,size*0.6,size*1.2);controls.update();
+          }
+          partsMap[name]=clone;
+        });
+      });
+
+      partSelect.addEventListener('change',()=>{
+        const name=partSelect.value;
+        Object.values(partsMap).forEach(p=>p.visible=false);
+        const selected=partsMap[name];
+        if(selected){
+          selected.visible=true;
+          // 重新调整相机距离
+          const box=new THREE.Box3().setFromObject(selected);
+          const size=box.getSize(new THREE.Vector3()).length();
+          controls.target.set(0,0,0);
+          // 已在上文处理可见性和相机，无需重复
+        }
+      });
+      function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+      window.addEventListener('resize',resize);resize();
+      function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
+
+      /* ----------------- 图表 ----------------- */
+      const tempChart=echarts.init(document.getElementById('tempChart'));
+      const currentChart=echarts.init(document.getElementById('currentChart'));
+      const powerChart=echarts.init(document.getElementById('powerChart'));
+      const faultChart=echarts.init(document.getElementById('faultChart'));
+      function genData(){return Array.from({length:24},()=>Math.round(30+Math.random()*20));}
+      function updateCharts(){const temps=genData();tempChart.setOption({tooltip:{},xAxis:{type:'category',data:Array.from({length:24},(_,i)=>i+1),axisLabel:{color:'#fff'}},yAxis:{type:'value',axisLabel:{color:'#fff'}},series:[{type:'line',smooth:true,data:temps,areaStyle:{},itemStyle:{color:'#ffb400'}}]});const currents=genData();currentChart.setOption({tooltip:{},xAxis:{show:false},yAxis:{show:false,max:100},series:[{type:'gauge',progress:{show:true},detail:{formatter:'{value}A',color:'#fff'},data:[{value:currents[0]}]}]});powerChart.setOption({tooltip:{},xAxis:{type:'category',data:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],axisLabel:{color:'#fff'}},yAxis:{type:'value',axisLabel:{color:'#fff'}},series:[{type:'bar',data:Array.from({length:7},()=>Math.round(500+Math.random()*200)),itemStyle:{color:'#00cfff'}}]});faultChart.setOption({tooltip:{},xAxis:{type:'category',data:['温度','振动','电流','电压','其他'],axisLabel:{color:'#fff'}},yAxis:{type:'value',axisLabel:{color:'#fff'}},series:[{type:'bar',data:Array.from({length:5},()=>Math.round(Math.random()*10)),itemStyle:{color:'#ff6666'}}]});}
+      updateCharts();
+      partSelect.addEventListener('change',()=>updateCharts());
+    </script>
+  </body>
+</html> 

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket 数据测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .connected {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .data-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .fan-card {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-width: 150px;
+        }
+        .fan-running {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        .fan-stopped {
+            border-color: #6c757d;
+            background-color: #e2e3e5;
+        }
+        .fan-fault {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        .log {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WebSocket 风机数据测试</h1>
+        
+        <div id="status" class="status disconnected">
+            未连接
+        </div>
+        
+        <button onclick="connect()">连接</button>
+        <button onclick="disconnect()">断开</button>
+        <button onclick="clearLog()">清空日志</button>
+        
+        <h3>风机状态概览</h3>
+        <div id="fan-overview"></div>
+        
+        <h3>最新数据</h3>
+        <div id="latest-data" class="data-display">
+            等待数据...
+        </div>
+        
+        <h3>连接日志</h3>
+        <div id="log" class="log"></div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        let socket = null;
+        let dataCount = 0;
+        
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `[${timestamp}] ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        function updateStatus(connected) {
+            const statusDiv = document.getElementById('status');
+            if (connected) {
+                statusDiv.textContent = '已连接到 WebSocket 服务器';
+                statusDiv.className = 'status connected';
+            } else {
+                statusDiv.textContent = '未连接';
+                statusDiv.className = 'status disconnected';
+            }
+        }
+        
+        function connect() {
+            if (socket) {
+                log('已经连接，先断开现有连接');
+                socket.disconnect();
+            }
+            
+            log('正在连接到 ws://localhost:5050...');
+            
+            // 检查 io 是否可用
+            if (typeof io === 'undefined') {
+                log('❌ Socket.IO 客户端库未加载');
+                return;
+            }
+            
+            socket = io('http://36.212.12.112:5050', {
+                transports: ['websocket', 'polling']
+            });
+            
+            socket.on('connect', () => {
+                log('✅ WebSocket 连接成功');
+                updateStatus(true);
+            });
+            
+            socket.on('disconnect', () => {
+                log('❌ WebSocket 连接断开');
+                updateStatus(false);
+            });
+            
+            socket.on('connect_error', (error) => {
+                log('❌ 连接错误: ' + error.message);
+                updateStatus(false);
+            });
+            
+            socket.on('turbine_update', (data) => {
+                dataCount++;
+                log(`📡 收到风机数据更新 #${dataCount}: ${data.turbines.length} 台风机`);
+                
+                // 显示最新数据
+                displayLatestData(data);
+                
+                // 更新风机概览
+                updateFanOverview(data.turbines);
+            });
+        }
+        
+        function disconnect() {
+            if (socket) {
+                socket.disconnect();
+                socket = null;
+                log('断开连接');
+                updateStatus(false);
+            }
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+        
+        function displayLatestData(data) {
+            const dataDiv = document.getElementById('latest-data');
+            dataDiv.innerHTML = `
+                <strong>数据更新 #${dataCount}</strong><br>
+                <strong>风机数量:</strong> ${data.turbines.length}<br>
+                <strong>更新时间:</strong> ${new Date().toLocaleTimeString()}<br>
+                <br>
+                <strong>样本数据 (前3台):</strong><br>
+                <pre>${JSON.stringify(data.turbines.slice(0, 3), null, 2)}</pre>
+            `;
+        }
+        
+        function updateFanOverview(turbines) {
+            const overviewDiv = document.getElementById('fan-overview');
+            
+            // 统计各种状态
+            const statusCount = {
+                '并网发电': 0,
+                '待机状态': 0,
+                '故障': 0,
+                '停机维护': 0
+            };
+            
+            turbines.forEach(turbine => {
+                const status = turbine.status || '待机状态';
+                if (statusCount[status] !== undefined) {
+                    statusCount[status]++;
+                } else {
+                    statusCount['待机状态']++;
+                }
+            });
+            
+            overviewDiv.innerHTML = `
+                <div class="fan-card fan-running">
+                    <strong>并网发电</strong><br>
+                    ${statusCount['并网发电']} 台
+                </div>
+                <div class="fan-card fan-stopped">
+                    <strong>待机状态</strong><br>
+                    ${statusCount['待机状态']} 台
+                </div>
+                <div class="fan-card fan-fault">
+                    <strong>故障</strong><br>
+                    ${statusCount['故障']} 台
+                </div>
+                <div class="fan-card fan-stopped">
+                    <strong>停机维护</strong><br>
+                    ${statusCount['停机维护']} 台
+                </div>
+            `;
+        }
+        
+        // 页面加载时自动连接
+        window.onload = function() {
+            log('页面加载完成，准备连接 WebSocket');
+            
+            // 检查 Socket.IO 是否加载成功
+            if (typeof io === 'undefined') {
+                log('❌ Socket.IO 客户端库加载失败，请检查网络连接');
+                return;
+            }
+            
+            log('✅ Socket.IO 客户端库加载成功');
+            connect();
+        };
+    </script>
+</body>
+</html> 

@@ -1,0 +1,165 @@
+{
+  "analysis_report": {
+    "analysis_summary": {
+      "average_predicted_power": "13213.82 kW",
+      "power_range": "13213.82 - 13213.82 kW",
+      "prediction_success_rate": "100.0%",
+      "total_predicted_power": "39641.46 kW"
+    },
+    "data_summary": {
+      "columns": [
+        "WINDSPEED",
+        "TEMPERATURE",
+        "HUMIDITY",
+        "PRESSURE",
+        "WINDDIRECTION"
+      ],
+      "data_range": {
+        "HUMIDITY": {
+          "max": 70.0,
+          "mean": 65.0,
+          "min": 60.0,
+          "std": 5.0
+        },
+        "PRESSURE": {
+          "max": 1015.0,
+          "mean": 1012.9166666666666,
+          "min": 1010.5,
+          "std": 2.268442931469367
+        },
+        "TEMPERATURE": {
+          "max": 16.5,
+          "mean": 15.233333333333334,
+          "min": 14.2,
+          "std": 1.1676186592091333
+        },
+        "WINDSPEED": {
+          "max": 9.2,
+          "mean": 8.5,
+          "min": 7.8,
+          "std": 0.6999999999999997
+        }
+      },
+      "total_rows": 3
+    },
+    "recommendations": []
+  },
+  "analysis_time": "2025-07-02T09:02:45.968651",
+  "analysis_type": "prediction",
+  "file_info": {
+    "columns": [
+      "WINDSPEED",
+      "TEMPERATURE",
+      "HUMIDITY",
+      "PRESSURE",
+      "WINDDIRECTION"
+    ],
+    "filename": "no_time_test.csv",
+    "has_time_data": false,
+    "rows": 3,
+    "time_range": null
+  },
+  "prediction_result": {
+    "failed_rows": [],
+    "predictions": [
+      {
+        "input_features": {
+          "humidity": 65.0,
+          "pressure": 1013.25,
+          "temperature": 15.0,
+          "winddirection": 270.0,
+          "windspeed": 8.5
+        },
+        "model_info": {
+          "dataset_name": "风机1",
+          "model_id": 6,
+          "model_type": "随机森林 (备用)",
+          "score": 0.967
+        },
+        "predicted_power": 13213.82,
+        "row_index": 0,
+        "time_point": "T1"
+      },
+      {
+        "input_features": {
+          "humidity": 70.0,
+          "pressure": 1015.0,
+          "temperature": 16.5,
+          "winddirection": 280.0,
+          "windspeed": 9.2
+        },
+        "model_info": {
+          "dataset_name": "风机1",
+          "model_id": 6,
+          "model_type": "随机森林 (备用)",
+          "score": 0.967
+        },
+        "predicted_power": 13213.82,
+        "row_index": 1,
+        "time_point": "T2"
+      },
+      {
+        "input_features": {
+          "humidity": 60.0,
+          "pressure": 1010.5,
+          "temperature": 14.2,
+          "winddirection": 260.0,
+          "windspeed": 7.8
+        },
+        "model_info": {
+          "dataset_name": "风机1",
+          "model_id": 6,
+          "model_type": "随机森林 (备用)",
+          "score": 0.967
+        },
+        "predicted_power": 13213.82,
+        "row_index": 2,
+        "time_point": "T3"
+      }
+    ],
+    "processing_info": {
+      "batch_size": 1000,
+      "failed_count": 0,
+      "include_time": false,
+      "predictions_count": 3,
+      "total_batches": 1
+    },
+    "statistics": {
+      "failed_predictions": 0,
+      "predicted_power_stats": {
+        "max": 13213.82,
+        "mean": 13213.82,
+        "min": 13213.82,
+        "std": 0.0,
+        "total": 39641.46
+      },
+      "success_rate": 100.0,
+      "successful_predictions": 3,
+      "total_rows": 3
+    },
+    "success": true,
+    "time_series": {
+      "data": [
+        {
+          "predicted_power": 13213.82,
+          "time_point": "T1"
+        },
+        {
+          "predicted_power": 13213.82,
+          "time_point": "T2"
+        },
+        {
+          "predicted_power": 13213.82,
+          "time_point": "T3"
+        }
+      ],
+      "summary": {
+        "avg_predicted_power": 13213.82,
+        "has_actual_data": false,
+        "time_span": "T1 ~ T3",
+        "total_points": 3
+      }
+    }
+  },
+  "success": true
+}

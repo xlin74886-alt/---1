@@ -1,0 +1,192 @@
+# ============================================
+# 大文件和模型文件（避免超过GitHub 100MB限制）
+# ============================================
+
+# 压缩包
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# 大型数据文件
+*.npz
+*.mat
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.pth
+*.pt
+*.ckpt
+*.pb
+*.onnx
+*.tflite
+
+# 大型数据集文件
+*.csv
+!**/test-*.csv
+!**/sample-*.csv
+
+# 3D模型文件（如果太大）
+*.obj
+*.fbx
+*.dae
+*.3ds
+*.blend
+*.blend1
+*.glb
+*.gltf
+# 保留必要的模型文件，取消注释下面这行如果需要保留某些模型
+# !hy-20250620/src/assets/models/海面风车.glb
+
+# ============================================
+# Node.js 相关
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# 构建输出
+dist/
+dist-ssr/
+build/
+.unpackage/
+*.local
+
+# ============================================
+# Python 相关
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+.eggs/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================
+# 机器学习模型和训练数据
+# ============================================
+# 模型文件
+server1/fault diagnosis/*.pth
+server1/fault diagnosis/runs/
+server1/predict_models/
+server1/模型预测/Save_models/
+server1/模型预测/data.npz
+server1/模型预测/fft_data.mat
+
+# 数据集（如果太大）
+server1/fault diagnosis/dataset/
+server1/fault diagnosis/dataset/**/*.png
+server1/fault diagnosis/dataset/**/*.jpg
+server1/fault diagnosis/dataset/**/*.jpeg
+server1/fault diagnosis/dataset/*.csv
+server1/Yolo/*.pt
+server1/Yolo/*.weights
+
+# ============================================
+# 3D可视化资源文件
+# ============================================
+# 大型存储文件
+hy-20250620/offshore-wind-farm/dist/storage/
+hy-20250620/offshore-wind-farm/dist/storage.zip
+hy-20250620/offshore-wind-farm/dist/storage/*.zip
+
+# ============================================
+# IDE 和编辑器
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ============================================
+# 日志文件
+# ============================================
+*.log
+logs/
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================
+# 操作系统文件
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ============================================
+# 临时文件和缓存
+# ============================================
+*.tmp
+*.temp
+*.cache
+.cache/
+.temp/
+.tmp/
+*.bak
+*.backup
+*.old
+
+# ============================================
+# 环境变量和配置
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+*.env
+config.local.*
+secrets.json
+
+# ============================================
+# 测试覆盖率
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+
+# ============================================
+# 其他
+# ============================================
+*.map
+*.min.js.map
+*.min.css.map
+installresult.txt
+stderr.txt
+stdout.txt
+
+# 但保留必要的源文件映射（如果需要调试）
+# !*.js.map
+# !*.css.map
+

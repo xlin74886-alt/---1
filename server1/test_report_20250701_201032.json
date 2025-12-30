@@ -1,0 +1,83 @@
+{
+  "test_summary": {
+    "total_tests": 12,
+    "successful_tests": 9,
+    "failed_tests": 3,
+    "success_rate": 75.0,
+    "test_time": "2025-07-01T20:10:32.224067"
+  },
+  "test_results": [
+    {
+      "test_name": "健康检查",
+      "success": true,
+      "timestamp": "2025-07-01T20:10:30.892277",
+      "details": "服务状态: healthy"
+    },
+    {
+      "test_name": "获取模型列表",
+      "success": true,
+      "timestamp": "2025-07-01T20:10:30.913128",
+      "details": "找到 6 个模型"
+    },
+    {
+      "test_name": "单点预测-正常风况",
+      "success": true,
+      "timestamp": "2025-07-01T20:10:30.944128",
+      "details": "预测功率: 13213.82 kW"
+    },
+    {
+      "test_name": "单点预测-低风速",
+      "success": true,
+      "timestamp": "2025-07-01T20:10:30.981799",
+      "details": "预测功率: 13213.82 kW"
+    },
+    {
+      "test_name": "单点预测-高风速",
+      "success": true,
+      "timestamp": "2025-07-01T20:10:31.019405",
+      "details": "预测功率: 13213.82 kW"
+    },
+    {
+      "test_name": "批量预测",
+      "success": true,
+      "timestamp": "2025-07-01T20:10:31.227981",
+      "details": "成功率: 100.0%"
+    },
+    {
+      "test_name": "模型评估",
+      "success": true,
+      "timestamp": "2025-07-01T20:10:32.103321",
+      "details": "R²: -0.8933, MAPE: 26547.14%"
+    },
+    {
+      "test_name": "模型对比",
+      "success": false,
+      "timestamp": "2025-07-01T20:10:32.152800",
+      "details": "'NoneType' object is not subscriptable"
+    },
+    {
+      "test_name": "错误处理-缺少必需字段",
+      "success": true,
+      "timestamp": "2025-07-01T20:10:32.175369",
+      "details": "正确返回400错误"
+    },
+    {
+      "test_name": "错误处理-无效数据类型",
+      "success": true,
+      "timestamp": "2025-07-01T20:10:32.178763",
+      "details": "正确返回400错误"
+    },
+    {
+      "test_name": "错误处理-超出范围的值",
+      "success": false,
+      "timestamp": "2025-07-01T20:10:32.219173",
+      "details": "应该返回400，实际: 200"
+    },
+    {
+      "test_name": "错误处理-空的批量数据",
+      "success": false,
+      "timestamp": "2025-07-01T20:10:32.223050",
+      "details": "应该返回400，实际: 500"
+    }
+  ]
+}

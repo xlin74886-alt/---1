@@ -1,0 +1,74 @@
+{
+  "batch_info": {
+    "failed_files": 0,
+    "processed_files": 3,
+    "processing_time": 0.255,
+    "total_files": 3
+  },
+  "failed_results": [],
+  "results": [
+    {
+      "detections": [],
+      "device": "cpu",
+      "file_info": {
+        "filename": "test_image.jpg",
+        "index": 1
+      },
+      "image_info": {
+        "channels": 3,
+        "height": 480,
+        "width": 640
+      },
+      "success": true,
+      "summary": {
+        "confidence_stats": {},
+        "total_objects": 0
+      },
+      "timestamp": "2025-07-18T18:10:51.733401"
+    },
+    {
+      "detections": [],
+      "device": "cpu",
+      "file_info": {
+        "filename": "test_image.jpg",
+        "index": 2
+      },
+      "image_info": {
+        "channels": 3,
+        "height": 480,
+        "width": 640
+      },
+      "success": true,
+      "summary": {
+        "confidence_stats": {},
+        "total_objects": 0
+      },
+      "timestamp": "2025-07-18T18:10:51.815658"
+    },
+    {
+      "detections": [],
+      "device": "cpu",
+      "file_info": {
+        "filename": "test_image.jpg",
+        "index": 3
+      },
+      "image_info": {
+        "channels": 3,
+        "height": 480,
+        "width": 640
+      },
+      "success": true,
+      "summary": {
+        "confidence_stats": {},
+        "total_objects": 0
+      },
+      "timestamp": "2025-07-18T18:10:51.898727"
+    }
+  ],
+  "success": true,
+  "summary": {
+    "class_counts": {},
+    "total_objects": 0
+  },
+  "timestamp": "2025-07-18T18:10:51.644133"
+}

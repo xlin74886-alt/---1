@@ -1,0 +1,1252 @@
+/* 智能巡检页面 - 完全固定死的样式，最高优先级 */
+
+/* 主容器样式 - 固定死 */
+html body .xj-main-content,
+html body .app-container.workbench-mode .xj-main-content {
+  min-height: 100vh !important;
+  background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: 'Microsoft YaHei', sans-serif !important;
+}
+
+/* 顶部标题 - 固定死 */
+html body .xj-section-header,
+html body .app-container.workbench-mode .xj-section-header {
+  padding: 0px 0px 12px 0px !important;
+  width: 100% !important;
+  margin: 0 0 16px 0 !important;
+}
+
+html body .xj-section-title,
+html body .app-container.workbench-mode .xj-section-title {
+  color: #2b5876 !important;
+  border-bottom: 1px solid rgba(43, 88, 118, 0.5) !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  margin: 0 0 4px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding-bottom: 8px !important;
+}
+
+html body .xj-section-title i,
+html body .app-container.workbench-mode .xj-section-title i {
+  color: #2b5876 !important;
+  font-size: 16px !important;
+}
+
+/* 顶部Banner和卡片布局 - 固定死 */
+html body .xj-top-dashboard-wrapper,
+html body .app-container.workbench-mode .xj-top-dashboard-wrapper {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  gap: 16px !important;
+  margin: 0 0 16px 0 !important;
+  padding: 0 !important;
+}
+
+html body .xj-banner,
+html body .app-container.workbench-mode .xj-banner {
+  width: 388px !important;
+  min-width: 388px !important;
+  max-width: 388px !important;
+  min-height: 138px !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 1px 4px rgba(78,140,255,0.04) !important;
+}
+
+html body .xj-banner-img,
+html body .app-container.workbench-mode .xj-banner-img {
+  width: 100% !important;
+  height: 138px !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+}
+
+html body .xj-top-dashboard-cards,
+html body .app-container.workbench-mode .xj-top-dashboard-cards {
+  display: flex !important;
+  flex: 1 !important;
+  width: auto !important;
+  flex-wrap: nowrap !important;
+  flex-direction: row !important;
+  gap: 10px !important;
+}
+
+html body .xj-top-dashboard-card,
+html body .app-container.workbench-mode .xj-top-dashboard-card {
+  background: #f5f8ff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 4px rgba(78,140,255,0.04) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: 12px 16px !important;
+  min-height: 138px !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+html body .xj-dashboard-info,
+html body .app-container.workbench-mode .xj-dashboard-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  width: 100% !important;
+}
+
+html body .xj-dashboard-value,
+html body .app-container.workbench-mode .xj-dashboard-value {
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+  color: #4e8cff !important;
+  margin: 0 !important;
+}
+
+html body .xj-dashboard-title,
+html body .app-container.workbench-mode .xj-dashboard-title {
+  font-size: 14px !important;
+  color: #64748b !important;
+  margin: 0 !important;
+}
+
+html body .xj-dashboard-unit,
+html body .app-container.workbench-mode .xj-dashboard-unit {
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: #64748b !important;
+}
+
+html body .xj-dashboard-desc,
+html body .app-container.workbench-mode .xj-dashboard-desc {
+  font-size: 12px !important;
+  color: #64748b !important;
+  margin: 2px 0 !important;
+}
+
+html body .xj-dashboard-desc .xj-status-completed,
+html body .app-container.workbench-mode .xj-dashboard-desc .xj-status-completed {
+  color: #10b981 !important;
+  font-weight: 600 !important;
+}
+
+html body .xj-dashboard-desc .xj-status-in-progress,
+html body .app-container.workbench-mode .xj-dashboard-desc .xj-status-in-progress {
+  color: #3b82f6 !important;
+  font-weight: 600 !important;
+}
+
+html body .xj-dashboard-desc .xj-status-urgent,
+html body .app-container.workbench-mode .xj-dashboard-desc .xj-status-urgent {
+  color: #ef4444 !important;
+  font-weight: 600 !important;
+}
+
+html body .xj-dashboard-trend,
+html body .app-container.workbench-mode .xj-dashboard-trend {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  margin-top: 4px !important;
+}
+
+html body .xj-trend-item,
+html body .app-container.workbench-mode .xj-trend-item {
+  font-size: 11px !important;
+  color: #9ca3af !important;
+  line-height: 1.2 !important;
+}
+
+/* 左右分栏 - 固定死 */
+html body .xj-content-columns,
+html body .app-container.workbench-mode .xj-content-columns {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html body .xj-left,
+html body .app-container.workbench-mode .xj-left {
+  width: 388px !important;
+  min-width: 388px !important;
+  max-width: 388px !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body .xj-right {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 监控台模式下的特殊处理 - 固定死 */
+html body .app-container.workbench-mode .xj-left {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  gap: 16px !important;
+}
+
+html body .app-container.workbench-mode .xj-right {
+  display: none !important;
+}
+
+/* 按钮样式 - 固定死 */
+html body .xj-btn,
+html body .app-container.workbench-mode .xj-btn {
+  padding: 8px 16px !important; /* 从12px 24px减少到8px 16px */
+  border: none !important;
+  border-radius: 6px !important; /* 从8px减少到6px */
+  font-size: 12px !important; /* 从14px减少到12px */
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  background: linear-gradient(135deg, #4e8cff 0%, #34c7be 100%) !important;
+  color: white !important;
+  transition: all 0.3s ease !important;
+  margin: 0 !important;
+}
+
+html body .xj-btn:hover,
+html body .app-container.workbench-mode .xj-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(78, 140, 255, 0.3) !important;
+}
+
+html body .xj-btn-secondary,
+html body .app-container.workbench-mode .xj-btn-secondary {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%) !important;
+}
+
+html body .xj-btn-group,
+html body .app-container.workbench-mode .xj-btn-group {
+  display: flex !important;
+  gap: 12px !important;
+  margin-bottom: 16px !important;
+  margin-top: 0 !important;
+}
+
+/* 卡片样式 - 固定死 */
+html body .xj-card,
+html body .app-container.workbench-mode .xj-card {
+  background: white !important;
+  border-radius: 12px !important;
+  padding: 16px !important; /* 从24px减少到16px */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+  margin: 0 !important;
+}
+
+html body .xj-card h3,
+html body .app-container.workbench-mode .xj-card h3 {
+  margin: 0 0 8px 0 !important; /* 从10px减少到8px */
+  font-size: 16px !important; /* 从18px减少到16px */
+  color: #334155 !important;
+}
+
+html body .xj-stat-item,
+html body .app-container.workbench-mode .xj-stat-item {
+  display: flex !important;
+  justify-content: space-between !important;
+  margin-bottom: 12px !important;
+}
+
+/* 日历样式 - 固定死 */
+html body .xj-calendar,
+html body .app-container.workbench-mode .xj-calendar {
+  width: 100% !important;
+}
+
+html body .xj-calendar-header,
+html body .app-container.workbench-mode .xj-calendar-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 20px !important;
+}
+
+html body .xj-calendar-nav,
+html body .app-container.workbench-mode .xj-calendar-nav {
+  background: none !important;
+  border: none !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  color: #64748b !important;
+  transition: all 0.2s ease !important;
+}
+
+html body .xj-calendar-nav:hover,
+html body .app-container.workbench-mode .xj-calendar-nav:hover {
+  background: #f1f5f9 !important;
+  color: #4e8cff !important;
+}
+
+html body .xj-calendar-title,
+html body .app-container.workbench-mode .xj-calendar-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+}
+
+html body .xj-calendar-weekdays,
+html body .app-container.workbench-mode .xj-calendar-weekdays {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 1px !important;
+  margin-bottom: 12px !important;
+}
+
+html body .xj-weekday,
+html body .app-container.workbench-mode .xj-weekday {
+  text-align: center !important;
+  padding: 12px 4px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #4b5563 !important;
+  background: #e5e7eb !important;
+  border-radius: 4px !important;
+  margin-bottom: 8px !important;
+}
+
+html body .xj-calendar-days,
+html body .app-container.workbench-mode .xj-calendar-days {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 2px !important;
+  background: #f3f4f6 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  padding: 8px !important;
+}
+
+html body .xj-calendar-day,
+html body .app-container.workbench-mode .xj-calendar-day {
+  background: #f9fafb !important;
+  min-height: 95px !important;
+  max-height: 100px !important;
+  padding: 8px !important;
+  cursor: pointer !important;
+  position: relative !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 6px !important;
+}
+
+html body .xj-calendar-day:hover {
+  background: #f3f4f6 !important;
+  border-color: #d1d5db !important;
+}
+
+html body .xj-calendar-day.other-month {
+  background: #f9fafb !important;
+  color: #9ca3af !important;
+}
+
+html body .xj-calendar-day.other-month:hover {
+  background: #f3f4f6 !important;
+}
+
+html body .xj-calendar-day.today {
+  background: #e5e7eb !important;
+  border: 2px solid #6b7280 !important;
+  color: #374151 !important;
+  font-weight: 600 !important;
+}
+
+html body .xj-calendar-day.today:hover {
+  background: #d1d5db !important;
+}
+
+html body .xj-calendar-day.selected {
+  background: #6b7280 !important;
+  color: white !important;
+  border: 2px solid #6b7280 !important;
+}
+
+html body .xj-calendar-day.selected:hover {
+  background: #4b5563 !important;
+}
+
+html body .xj-calendar-day.has-task {
+  background: #f0fdf4 !important; /* 绿色背景，与完成相同 */
+  border: 1px solid #22c55e !important;
+}
+
+html body .xj-calendar-day.has-task:hover {
+  background: #dcfce7 !important;
+}
+
+html body .xj-calendar-day.has-task.selected {
+  background: #22c55e !important;
+  color: white !important;
+}
+
+html body .xj-day-number,
+html body .app-container.workbench-mode .xj-day-number {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+html body .xj-task-indicator {
+  position: absolute !important;
+  bottom: 6px !important;
+  right: 6px !important;
+}
+
+html body .xj-task-dot {
+  width: 10px !important;
+  height: 10px !important;
+  background: #ef4444 !important;
+  border-radius: 50% !important;
+  display: block !important;
+}
+
+html body .xj-calendar-day.selected .xj-task-dot {
+  background: white !important;
+}
+
+/* 选中日期的任务 - 固定死 */
+html body .xj-selected-date-tasks {
+  margin-top: 24px !important;
+  padding-top: 20px !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+html body .xj-selected-date-tasks h4 {
+  margin: 0 0 12px 0 !important;
+  font-size: 16px !important;
+  color: #334155 !important;
+}
+
+html body .xj-date-task {
+  padding: 12px !important;
+  background: #f8fafc !important;
+  border-radius: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+html body .xj-date-task:last-child {
+  margin-bottom: 0 !important;
+}
+
+html body .xj-task-info {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 4px !important;
+}
+
+html body .xj-task-name {
+  font-weight: 500 !important;
+  color: #334155 !important;
+}
+
+html body .xj-task-assignee {
+  font-size: 12px !important;
+  color: #64748b !important;
+}
+
+/* 表格样式 - 固定死 */
+html body .xj-table,
+html body .app-container.workbench-mode .xj-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+  font-size: 13px !important; /* 添加小一点的字体大小 */
+}
+
+html body .xj-table th,
+html body .xj-table td,
+html body .app-container.workbench-mode .xj-table th,
+html body .app-container.workbench-mode .xj-table td {
+  padding: 8px 10px !important; /* 从12px减少到8px，水平内边距10px */
+  text-align: left !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  font-size: 13px !important; /* 添加小一点的字体大小 */
+  line-height: 1.4 !important; /* 添加行高控制 */
+}
+
+html body .xj-table th,
+html body .app-container.workbench-mode .xj-table th {
+  background: #f8fafc !important;
+  font-weight: 600 !important;
+  color: #374151 !important;
+  font-size: 12px !important; /* 表头字体更小 */
+}
+
+/* 状态和巡检员列宽度设置 */
+html body .xj-table th:nth-child(2),
+html body .xj-table td:nth-child(2),
+html body .app-container.workbench-mode .xj-table th:nth-child(2),
+html body .app-container.workbench-mode .xj-table td:nth-child(2) {
+  width: 80px !important;
+  min-width: 80px !important;
+  max-width: 80px !important;
+}
+
+html body .xj-table th:nth-child(3),
+html body .xj-table td:nth-child(3),
+html body .app-container.workbench-mode .xj-table th:nth-child(3),
+html body .app-container.workbench-mode .xj-table td:nth-child(3) {
+  width: 80px !important;
+  min-width: 80px !important;
+  max-width: 80px !important;
+}
+
+/* 状态样式 - 固定死 */
+html body .xj-status-pending,
+html body .app-container.workbench-mode .xj-status-pending { 
+  color: #f59e0b !important; 
+}
+
+html body .xj-status-in-progress,
+html body .app-container.workbench-mode .xj-status-in-progress { 
+  color: #3b82f6 !important; 
+}
+
+html body .xj-status-completed,
+html body .app-container.workbench-mode .xj-status-completed { 
+  color: #10b981 !important; 
+}
+
+html body .xj-status-urgent,
+html body .app-container.workbench-mode .xj-status-urgent { 
+  color: #ef4444 !important; 
+}
+
+/* 弹窗样式 - 固定死 */
+html body .xj-modal,
+html body .app-container.workbench-mode .xj-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+html body .xj-modal-content,
+html body .app-container.workbench-mode .xj-modal-content {
+  background: white !important;
+  border-radius: 12px !important;
+  max-width: 500px !important;
+  width: 90% !important;
+}
+
+html body .xj-modal-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 20px 24px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  background: linear-gradient(135deg, #4e8cff 0%, #34c7be 100%) !important;
+  color: white !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+html body .xj-modal-header h3 {
+  margin: 0 !important;
+  font-size: 18px !important;
+}
+
+html body .xj-modal-close {
+  background: none !important;
+  border: none !important;
+  color: white !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+}
+
+html body .xj-modal-body {
+  padding: 24px !important;
+}
+
+html body .xj-modal-footer {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  padding: 20px 24px !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+/* 表单样式 - 固定死 */
+html body .xj-form-group {
+  margin-bottom: 16px !important;
+}
+
+html body .xj-form-group label {
+  display: block !important;
+  margin-bottom: 6px !important;
+  font-weight: 500 !important;
+  color: #374151 !important;
+}
+
+html body .xj-form-input {
+  width: 100% !important;
+  padding: 10px 12px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+}
+
+html body .xj-form-input:focus {
+  outline: none !important;
+  border-color: #4e8cff !important;
+  box-shadow: 0 0 0 3px rgba(78, 140, 255, 0.1) !important;
+}
+
+/* 提示消息 - 固定死 */
+html body .xj-toast,
+html body .app-container.workbench-mode .xj-toast {
+  position: fixed !important;
+  top: 80px !important;
+  right: 20px !important;
+  z-index: 9999 !important;
+  background: linear-gradient(135deg, #4e8cff 0%, #34c7be 100%) !important;
+  color: white !important;
+  padding: 16px 20px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 确保容器不会因为内容过多而换行 */
+html body .xj-top-dashboard-wrapper,
+html body .app-container.workbench-mode .xj-top-dashboard-wrapper {
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+}
+
+html body .xj-top-dashboard-cards,
+html body .app-container.workbench-mode .xj-top-dashboard-cards {
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+}
+
+html body .xj-content-columns,
+html body .app-container.workbench-mode .xj-content-columns {
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+}
+
+/* 全局禁用滚动条 */
+html body .xj-main-content,
+html body .xj-main-content *,
+html body .app-container.workbench-mode .xj-main-content,
+html body .app-container.workbench-mode .xj-main-content * {
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE and Edge */
+}
+
+/* 隐藏WebKit浏览器的滚动条 */
+html body .xj-main-content::-webkit-scrollbar,
+html body .xj-main-content *::-webkit-scrollbar,
+html body .app-container.workbench-mode .xj-main-content::-webkit-scrollbar,
+html body .app-container.workbench-mode .xj-main-content *::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Opera */
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* 风机选择器样式 - 固定死 */
+html body .xj-turbine-selector,
+html body .app-container.workbench-mode .xj-turbine-selector {
+  margin-bottom: 20px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+html body .xj-turbine-label,
+html body .app-container.workbench-mode .xj-turbine-label {
+  display: block !important;
+  margin-bottom: 8px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #374151 !important;
+}
+
+html body .xj-turbine-dropdown,
+html body .app-container.workbench-mode .xj-turbine-dropdown {
+  position: relative !important;
+  width: 100% !important;
+}
+
+html body .xj-turbine-dropdown-button,
+html body .app-container.workbench-mode .xj-turbine-dropdown-button {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 12px 16px !important;
+  background: white !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+html body .xj-turbine-dropdown-button:hover,
+html body .app-container.workbench-mode .xj-turbine-dropdown-button:hover {
+  border-color: #4e8cff !important;
+  box-shadow: 0 0 0 3px rgba(78, 140, 255, 0.1) !important;
+}
+
+html body .xj-turbine-dropdown.dropdown-open .xj-turbine-dropdown-button,
+html body .app-container.workbench-mode .xj-turbine-dropdown.dropdown-open .xj-turbine-dropdown-button {
+  border-color: #4e8cff !important;
+  box-shadow: 0 0 0 3px rgba(78, 140, 255, 0.1) !important;
+}
+
+html body .xj-turbine-info,
+html body .app-container.workbench-mode .xj-turbine-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+
+html body .xj-turbine-name,
+html body .app-container.workbench-mode .xj-turbine-name {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+}
+
+html body .xj-turbine-status,
+html body .app-container.workbench-mode .xj-turbine-status {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+}
+
+html body .xj-turbine-status.status-completed,
+html body .app-container.workbench-mode .xj-turbine-status.status-completed {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+}
+
+html body .xj-turbine-status.status-in-progress,
+html body .app-container.workbench-mode .xj-turbine-status.status-in-progress {
+  background: #dbeafe !important;
+  color: #1e40af !important;
+}
+
+html body .xj-turbine-status.status-pending,
+html body .app-container.workbench-mode .xj-turbine-status.status-pending {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+html body .xj-turbine-status.status-urgent,
+html body .app-container.workbench-mode .xj-turbine-status.status-urgent {
+  background: #fecaca !important;
+  color: #991b1b !important;
+}
+
+html body .xj-dropdown-arrow,
+html body .app-container.workbench-mode .xj-dropdown-arrow {
+  transition: transform 0.2s ease !important;
+  color: #6b7280 !important;
+}
+
+html body .xj-dropdown-arrow.arrow-up,
+html body .app-container.workbench-mode .xj-dropdown-arrow.arrow-up {
+  transform: rotate(180deg) !important;
+}
+
+html body .xj-turbine-dropdown-list,
+html body .app-container.workbench-mode .xj-turbine-dropdown-list {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: white !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  max-height: 400px !important;
+  overflow-y: auto !important;
+  margin-top: 4px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #cbd5e1 #f1f5f9 !important;
+}
+
+/* 美化滚动条 */
+html body .xj-turbine-dropdown-list::-webkit-scrollbar,
+html body .app-container.workbench-mode .xj-turbine-dropdown-list::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+html body .xj-turbine-dropdown-list::-webkit-scrollbar-track,
+html body .app-container.workbench-mode .xj-turbine-dropdown-list::-webkit-scrollbar-track {
+  background: #f1f5f9 !important;
+  border-radius: 3px !important;
+}
+
+html body .xj-turbine-dropdown-list::-webkit-scrollbar-thumb,
+html body .app-container.workbench-mode .xj-turbine-dropdown-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1 !important;
+  border-radius: 3px !important;
+}
+
+html body .xj-turbine-dropdown-list::-webkit-scrollbar-thumb:hover,
+html body .app-container.workbench-mode .xj-turbine-dropdown-list::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8 !important;
+}
+
+html body .xj-turbine-dropdown-item,
+html body .app-container.workbench-mode .xj-turbine-dropdown-item {
+  padding: 12px 16px !important;
+  cursor: pointer !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+  transition: background-color 0.2s ease !important;
+}
+
+html body .xj-turbine-dropdown-item:last-child,
+html body .app-container.workbench-mode .xj-turbine-dropdown-item:last-child {
+  border-bottom: none !important;
+}
+
+html body .xj-turbine-dropdown-item:hover,
+html body .app-container.workbench-mode .xj-turbine-dropdown-item:hover {
+  background: #f8fafc !important;
+}
+
+html body .xj-turbine-dropdown-item.active,
+html body .app-container.workbench-mode .xj-turbine-dropdown-item.active {
+  background: #eff6ff !important;
+  border-left: 3px solid #4e8cff !important;
+}
+
+html body .xj-turbine-stats,
+html body .app-container.workbench-mode .xj-turbine-stats {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  margin-top: 4px !important;
+}
+
+html body .xj-turbine-stats .xj-stat-item,
+html body .app-container.workbench-mode .xj-turbine-stats .xj-stat-item {
+  font-size: 11px !important;
+  color: #6b7280 !important;
+  margin-bottom: 0 !important;
+}
+
+/* 日历巡检状态样式 - 固定死 */
+html body .xj-calendar-day.inspection-completed,
+html body .app-container.workbench-mode .xj-calendar-day.inspection-completed {
+  background: #f0fdf4 !important;
+  border: 1px solid #22c55e !important;
+}
+
+html body .xj-calendar-day.inspection-scheduled,
+html body .app-container.workbench-mode .xj-calendar-day.inspection-scheduled {
+  background: #f0fdf4 !important;
+  border: 1px solid #22c55e !important;
+}
+
+html body .xj-calendar-day.inspection-overdue,
+html body .app-container.workbench-mode .xj-calendar-day.inspection-overdue {
+  background: #fef2f2 !important;
+  border: 1px solid #ef4444 !important;
+}
+
+html body .xj-calendar-day.inspection-in-progress,
+html body .app-container.workbench-mode .xj-calendar-day.inspection-in-progress {
+  background: #fffbeb !important;
+  border: 1px solid #f59e0b !important;
+}
+
+html body .xj-task-dot.dot-completed,
+html body .app-container.workbench-mode .xj-task-dot.dot-completed {
+  background: #16a34a !important;
+}
+
+html body .xj-task-dot.dot-scheduled,
+html body .app-container.workbench-mode .xj-task-dot.dot-scheduled {
+  background: #2563eb !important;
+}
+
+html body .xj-task-dot.dot-overdue,
+html body .app-container.workbench-mode .xj-task-dot.dot-overdue {
+  background: #dc2626 !important;
+}
+
+html body .xj-task-dot.dot-in-progress,
+html body .app-container.workbench-mode .xj-task-dot.dot-in-progress {
+  background: #d97706 !important;
+}
+
+html body .xj-inspection-info,
+html body .app-container.workbench-mode .xj-inspection-info {
+  position: absolute !important;
+  top: 2px !important;
+  left: 2px !important;
+  background: rgba(78, 140, 255, 0.9) !important;
+  color: white !important;
+  border-radius: 50% !important;
+  width: 18px !important;
+  height: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+
+html body .xj-inspection-count,
+html body .app-container.workbench-mode .xj-inspection-count {
+  line-height: 1 !important;
+}
+
+/* 任务详情样式 - 固定死 */
+html body .xj-task-details,
+html body .app-container.workbench-mode .xj-task-details {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-top: 4px !important;
+  font-size: 12px !important;
+  color: #6b7280 !important;
+}
+
+html body .xj-task-time,
+html body .app-container.workbench-mode .xj-task-time {
+  font-weight: 500 !important;
+}
+
+/* 风机统计样式 - 固定死 */
+html body .xj-turbine-stats-summary,
+html body .app-container.workbench-mode .xj-turbine-stats-summary {
+  margin-top: 24px !important;
+  padding-top: 20px !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+html body .xj-turbine-stats-summary h4,
+html body .app-container.workbench-mode .xj-turbine-stats-summary h4 {
+  margin: 0 0 16px 0 !important;
+  font-size: 16px !important;
+  color: #334155 !important;
+}
+
+html body .xj-stats-grid,
+html body .app-container.workbench-mode .xj-stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 12px !important;
+}
+
+html body .xj-stat-card,
+html body .app-container.workbench-mode .xj-stat-card {
+  background: #f8fafc !important;
+  padding: 12px !important;
+  border-radius: 8px !important;
+  text-align: center !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+html body .xj-stat-value,
+html body .app-container.workbench-mode .xj-stat-value {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #4e8cff !important;
+  margin-bottom: 4px !important;
+}
+
+html body .xj-stat-label,
+html body .app-container.workbench-mode .xj-stat-label {
+  font-size: 12px !important;
+  color: #64748b !important;
+  font-weight: 500 !important;
+}
+
+/* 日历巡检任务显示样式 - 固定死 */
+html body .xj-inspection-indicators,
+html body .app-container.workbench-mode .xj-inspection-indicators {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  padding: 4px !important;
+  pointer-events: none !important;
+}
+
+html body .xj-task-count-badge,
+html body .app-container.workbench-mode .xj-task-count-badge {
+  position: absolute !important;
+  top: 4px !important;
+  right: 4px !important;
+  background: #ef4444 !important;
+  color: white !important;
+  border-radius: 50% !important;
+  width: 18px !important;
+  height: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  z-index: 2 !important;
+}
+
+html body .xj-status-dots,
+html body .app-container.workbench-mode .xj-status-dots {
+  display: flex !important;
+  gap: 3px !important;
+  margin-top: 25px !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  max-width: 100% !important;
+}
+
+html body .xj-status-dot,
+html body .app-container.workbench-mode .xj-status-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+html body .xj-status-dot.dot-completed,
+html body .app-container.workbench-mode .xj-status-dot.dot-completed {
+  background: #16a34a !important;
+}
+
+html body .xj-status-dot.dot-scheduled,
+html body .app-container.workbench-mode .xj-status-dot.dot-scheduled {
+  background: #2563eb !important;
+}
+
+html body .xj-status-dot.dot-pending,
+html body .app-container.workbench-mode .xj-status-dot.dot-pending {
+  background: #eab308 !important;
+}
+
+html body .xj-status-dot.dot-overdue,
+html body .app-container.workbench-mode .xj-status-dot.dot-overdue {
+  background: #dc2626 !important;
+}
+
+html body .xj-status-dot.dot-urgent,
+html body .app-container.workbench-mode .xj-status-dot.dot-urgent {
+  background: #dc2626 !important;
+  animation: pulse 1.5s infinite !important;
+}
+
+html body .xj-status-dot.dot-in-progress,
+html body .app-container.workbench-mode .xj-status-dot.dot-in-progress {
+  background: #d97706 !important;
+  animation: blink 1s infinite !important;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+html body .xj-task-preview,
+html body .app-container.workbench-mode .xj-task-preview {
+  position: absolute !important;
+  bottom: 4px !important;
+  left: 4px !important;
+  right: 4px !important;
+  text-align: left !important;
+  z-index: 1 !important;
+}
+
+html body .xj-task-name-short,
+html body .app-container.workbench-mode .xj-task-name-short {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #374151 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 2px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html body .xj-task-time-short,
+html body .app-container.workbench-mode .xj-task-time-short {
+  font-size: 9px !important;
+  color: #6b7280 !important;
+  line-height: 1 !important;
+  font-weight: 500 !important;
+}
+
+html body .xj-today-marker,
+html body .app-container.workbench-mode .xj-today-marker {
+  position: absolute !important;
+  top: 4px !important;
+  left: 4px !important;
+  background: #6b7280 !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 2px 4px !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  z-index: 2 !important;
+}
+
+/* 多任务日期的特殊样式 */
+html body .xj-calendar-day.multiple-tasks,
+html body .app-container.workbench-mode .xj-calendar-day.multiple-tasks {
+  border: 2px solid #4e8cff !important;
+  background: linear-gradient(135deg, rgba(78, 140, 255, 0.1) 0%, rgba(255, 255, 255, 0.9) 100%) !important;
+}
+
+html body .xj-calendar-day.multiple-tasks.inspection-completed,
+html body .app-container.workbench-mode .xj-calendar-day.multiple-tasks.inspection-completed {
+  border-color: #16a34a !important;
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.1) 0%, rgba(220, 252, 231, 0.9) 100%) !important;
+}
+
+html body .xj-calendar-day.multiple-tasks.inspection-overdue,
+html body .app-container.workbench-mode .xj-calendar-day.multiple-tasks.inspection-overdue {
+  border-color: #dc2626 !important;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(254, 202, 202, 0.9) 100%) !important;
+}
+
+html body .xj-calendar-day.multiple-tasks.inspection-in-progress,
+html body .app-container.workbench-mode .xj-calendar-day.multiple-tasks.inspection-in-progress {
+  border-color: #d97706 !important;
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.1) 0%, rgba(254, 243, 199, 0.9) 100%) !important;
+}
+
+/* 任务悬停效果 */
+html body .xj-calendar-day:hover .xj-task-preview,
+html body .app-container.workbench-mode .xj-calendar-day:hover .xj-task-preview {
+  background: rgba(0, 0, 0, 0.8) !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 2px !important;
+}
+
+html body .xj-calendar-day:hover .xj-task-name-short,
+html body .app-container.workbench-mode .xj-calendar-day:hover .xj-task-name-short {
+  color: white !important;
+}
+
+html body .xj-calendar-day:hover .xj-task-time-short,
+html body .app-container.workbench-mode .xj-calendar-day:hover .xj-task-time-short {
+  color: #e5e7eb !important;
+}
+
+/* 优化日期数字显示 */
+html body .xj-calendar-day .xj-day-number,
+html body .app-container.workbench-mode .xj-calendar-day .xj-day-number {
+  position: relative !important;
+  z-index: 1 !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  color: #374151 !important;
+  margin-bottom: 4px !important;
+  align-self: flex-start !important;
+}
+
+/* 通用模态框样式（巡检创建沿用工单风格） */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(0,0,0,0.4) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 1000 !important;
+  animation: fadeInModal 0.3s ease !important;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: #fff !important;
+  border-radius: 8px !important;
+  width: 90% !important;
+  max-width: 500px !important;
+  max-height: 80vh !important;
+  overflow: hidden !important;
+  animation: slideUpModal 0.3s ease !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+@keyframes slideUpModal {
+  from { opacity:0; transform: translateY(40px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 20px 24px !important;
+  border-bottom: 1px solid #f0f6ff !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.modal-header h3 { font-size: 18px !important; font-weight: 600 !important; margin:0 !important; color:#222a36 !important; }
+
+.close-btn {
+  width: 32px !important; height: 32px !important;
+  border:none !important; border-radius:6px !important;
+  background:#f8fafc !important; color:#6b7a99 !important;
+  cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:center !important;
+}
+.close-btn:hover { background:#f0f6ff !important; color:#4e8cff !important; }
+
+.modal-body { padding:24px !important; overflow-y:auto !important; max-height:60vh !important; }
+.modal-footer { padding:16px 24px !important; border-top:1px solid #f0f6ff !important; display:flex !important; justify-content:flex-end !important; gap:12px !important; }
+
+.btn { padding:10px 20px !important; border:none !important; border-radius:6px !important; font-weight:600 !important; cursor:pointer !important; display:inline-flex !important; align-items:center !important; gap:6px !important; }
+.btn-primary { background:linear-gradient(135deg,#4e8cff 0%,#34c7be 100%) !important; color:#fff !important; }
+.btn-secondary { background:#6b7280 !important; color:#fff !important; }
+.btn[disabled] { opacity:0.6 !important; cursor:not-allowed !important; }

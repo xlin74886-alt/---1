@@ -1,0 +1,68 @@
+# 故障诊断系统依赖包
+# Fault Diagnosis System Dependencies
+# 适用于Python 3.9
+
+# ========== 核心依赖 (Core Dependencies) ==========
+
+# Deep Learning Framework
+torch>=1.9.0,<2.0.0
+torchvision>=0.10.0,<0.16.0
+
+# Scientific Computing
+numpy>=1.21.0,<1.25.0
+scipy>=1.7.0,<1.12.0
+
+# Data Processing
+pandas>=1.3.0,<2.1.0
+
+# Signal Processing (小波变换)
+PyWavelets>=1.1.1,<1.5.0
+
+# Image Processing
+Pillow>=8.0.0,<10.1.0
+
+# Visualization
+matplotlib>=3.3.0,<3.8.0
+
+# Machine Learning
+scikit-learn>=1.0.0,<1.4.0
+
+# ========== Web API 依赖 (Web API Dependencies) ==========
+
+# Flask Web Framework
+Flask>=2.0.0,<3.0.0
+Flask-CORS>=3.0.10,<4.1.0
+Werkzeug>=2.0.0,<3.0.0
+
+# HTTP requests (for API testing)
+requests>=2.25.0,<3.0.0
+
+# ========== 开发工具 (Development Tools - Optional) ==========
+
+# Jupyter Notebook (可选)
+jupyter>=1.0.0
+notebook>=6.0.0
+ipywidgets>=7.0.0
+
+# Progress Bar (可选)
+tqdm>=4.60.0
+
+# ========== 安装说明 (Installation Instructions) ==========
+# 
+# 1. 创建虚拟环境:
+#    conda create -n fault_diagnosis python=3.9
+#    conda activate fault_diagnosis
+#
+# 2. 安装PyTorch (根据您的CUDA版本选择):
+#    # CPU版本:
+#    pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#    # CUDA版本 (例如CUDA 11.8):
+#    pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+#
+# 3. 安装其他依赖:
+#    pip install -r requirements.txt
+#
+# 4. 运行API服务器:
+#    python infer_api.py
+#
+# 

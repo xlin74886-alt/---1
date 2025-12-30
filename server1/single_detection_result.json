@@ -1,0 +1,28 @@
+{
+  "api_info": {
+    "endpoint": "/api/image-detection/detect",
+    "file_info": {
+      "content_type": null,
+      "filename": "test_image.jpg"
+    },
+    "parameters": {
+      "confidence": 0.5,
+      "iou_threshold": 0.5,
+      "save_result": true
+    },
+    "processing_time": 0.208
+  },
+  "detections": [],
+  "device": "cpu",
+  "image_info": {
+    "channels": 3,
+    "height": 480,
+    "width": 640
+  },
+  "success": true,
+  "summary": {
+    "confidence_stats": {},
+    "total_objects": 0
+  },
+  "timestamp": "2025-07-18T18:10:51.623048"
+}

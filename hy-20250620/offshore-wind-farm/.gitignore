@@ -1,0 +1,7 @@
+node_modules
+dist/storage
+dist/index.html
+installresult.txt
+stderr.txt
+stdout.txt
+

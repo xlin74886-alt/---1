@@ -1,0 +1,32 @@
+{
+  "check_time": "2025-07-02T09:02:45.996512",
+  "features": [
+    "自动检测时间列",
+    "智能时间过滤",
+    "时间序列分析",
+    "功率预测",
+    "准确性评估",
+    "时间模式分析"
+  ],
+  "max_file_size": "16MB",
+  "prediction_modes": {
+    "batch": "批量预测 (传统模式)",
+    "time_series": "时间序列预测 (需要DATATIME列)"
+  },
+  "service_status": "healthy",
+  "success": true,
+  "supported_analysis_types": [
+    "prediction",
+    "evaluation",
+    "comparison"
+  ],
+  "supported_formats": [
+    "csv"
+  ],
+  "time_filters": [
+    "24h",
+    "8h",
+    "custom",
+    "full"
+  ]
+}

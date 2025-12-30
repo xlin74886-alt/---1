@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文档上传API测试</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input[type="file"] {
+            border: 2px dashed #cbd5e1;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+        button {
+            background: linear-gradient(135deg, #4e8cff, #2563eb);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            transform: translateY(-1px);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+        .result.success {
+            background: #dcfce7;
+            border: 1px solid #16a34a;
+            color: #15803d;
+        }
+        .result.error {
+            background: #fef2f2;
+            border: 1px solid #dc2626;
+            color: #dc2626;
+        }
+        .file-info {
+            background: #f0f6ff;
+            border: 1px solid #2563eb;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+        .file-info small {
+            display: block;
+            color: #2563eb;
+            margin-bottom: 4px;
+        }
+        .config-info {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .config-info h3 {
+            margin: 0 0 10px 0;
+            color: #374151;
+        }
+        .document-list {
+            margin-top: 20px;
+        }
+        .document-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .document-item a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .document-item a:hover {
+            text-decoration: underline;
+        }
+        .delete-btn {
+            background: #dc2626;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 文档上传API测试</h1>
+        
+        <!-- 配置信息显示 -->
+        <div id="configInfo" class="config-info">
+            <h3>🔧 上传配置</h3>
+            <p>正在加载配置信息...</p>
+        </div>
+        
+        <!-- 上传表单 -->
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="file">选择文件:</label>
+                <input type="file" id="file" name="file" required>
+                <div class="file-info">
+                    <small>支持格式：txt, pdf, png, jpg, jpeg, gif, doc, docx, xls, xlsx, ppt, pptx, zip, rar, 7z, md</small>
+                    <small>最大文件大小：50MB</small>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="category">文档分类:</label>
+                <select id="category" name="category" required>
+                    <option value="">请选择分类</option>
+                    <option value="general">通用文档</option>
+                    <option value="reports">报告文档</option>
+                    <option value="manuals">操作手册</option>
+                    <option value="contracts">合同文档</option>
+                    <option value="images">图像文件</option>
+                    <option value="technical">技术文档</option>
+                    <option value="safety">安全规程</option>
+                    <option value="specification">技术规格</option>
+                    <option value="training">培训材料</option>
+                    <option value="quality">质量管理</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">文档描述:</label>
+                <textarea id="description" name="description" rows="3" placeholder="请输入文档描述（可选）"></textarea>
+            </div>
+            
+            <button type="submit" id="uploadBtn">📤 上传文档</button>
+            <button type="button" id="listBtn">📋 获取文档列表</button>
+            <button type="button" id="refreshBtn">🔄 刷新配置</button>
+        </form>
+        
+        <!-- 结果显示 -->
+        <div id="result" class="result"></div>
+        
+        <!-- 文档列表 -->
+        <div id="documentList" class="document-list"></div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+        let uploadConfig = null;
+        
+        // 获取上传配置
+        async function fetchUploadConfig() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/documents/info`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    uploadConfig = result.upload_config;
+                    displayConfig(uploadConfig);
+                } else {
+                    showResult('获取配置失败: ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('获取配置失败:', error);
+                showResult('获取配置失败: ' + error.message, 'error');
+            }
+        }
+        
+        // 显示配置信息
+        function displayConfig(config) {
+            const configDiv = document.getElementById('configInfo');
+            configDiv.innerHTML = `
+                <h3>🔧 上传配置</h3>
+                <p><strong>最大文件大小:</strong> ${config.max_file_size_mb}MB</p>
+                <p><strong>支持格式:</strong> ${config.allowed_extensions.join(', ')}</p>
+                <p><strong>服务器:</strong> ${config.server_info.hostname}</p>
+                <p><strong>存储路径:</strong> ${config.server_info.remote_path}</p>
+            `;
+        }
+        
+        // 上传文档
+        async function uploadDocument(formData) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/documents/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showResult(`
+                        <h3>✅ 上传成功！</h3>
+                        <p><strong>原始文件名:</strong> ${result.file_info.original_name}</p>
+                        <p><strong>存储文件名:</strong> ${result.file_info.stored_name}</p>
+                        <p><strong>文件大小:</strong> ${(result.file_info.file_size / 1024).toFixed(2)} KB</p>
+                        <p><strong>文件类型:</strong> ${result.file_info.file_type}</p>
+                        <p><strong>分类:</strong> ${result.file_info.category}</p>
+                        <p><strong>存储路径:</strong> ${result.file_info.remote_path}</p>
+                        <p><strong>访问地址:</strong> <a href="${result.file_info.file_url}" target="_blank">${result.file_info.file_url}</a></p>
+                    `, 'success');
+                } else {
+                    showResult('上传失败: ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('上传失败:', error);
+                showResult('上传失败: ' + error.message, 'error');
+            }
+        }
+        
+        // 获取文档列表
+        async function fetchDocuments(category = 'general') {
+            try {
+                const response = await fetch(`${API_BASE_URL}/documents/list?category=${category}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayDocuments(result.files, result.category);
+                } else {
+                    showResult('获取文档列表失败: ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('获取文档列表失败:', error);
+                showResult('获取文档列表失败: ' + error.message, 'error');
+            }
+        }
+        
+        // 显示文档列表
+        function displayDocuments(files, category) {
+            const listDiv = document.getElementById('documentList');
+            
+            if (files.length === 0) {
+                listDiv.innerHTML = `<h3>📂 文档列表 (${category})</h3><p>暂无文档</p>`;
+                return;
+            }
+            
+            let html = `<h3>📂 文档列表 (${category}) - 共 ${files.length} 个文档</h3>`;
+            
+            files.forEach(file => {
+                html += `
+                    <div class="document-item">
+                        <div>
+                            <strong>${file.filename}</strong>
+                            <br>
+                            <small>分类: ${file.category || 'general'}</small>
+                            <br>
+                            <a href="${file.file_url}" target="_blank">📥 下载</a>
+                        </div>
+                        <button class="delete-btn" onclick="deleteDocument('${file.remote_path}')">🗑️ 删除</button>
+                    </div>
+                `;
+            });
+            
+            listDiv.innerHTML = html;
+        }
+        
+        // 删除文档
+        async function deleteDocument(remotePath) {
+            if (!confirm('确定要删除这个文档吗？')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/documents/delete`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        remote_path: remotePath
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showResult('文档删除成功！', 'success');
+                    // 刷新文档列表
+                    const category = document.getElementById('category').value || 'general';
+                    fetchDocuments(category);
+                } else {
+                    showResult('删除失败: ' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('删除失败:', error);
+                showResult('删除失败: ' + error.message, 'error');
+            }
+        }
+        
+        // 显示结果
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = message;
+            resultDiv.className = `result ${type}`;
+            resultDiv.style.display = 'block';
+            
+            // 3秒后自动隐藏成功消息
+            if (type === 'success') {
+                setTimeout(() => {
+                    resultDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        // 事件监听器
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const uploadBtn = document.getElementById('uploadBtn');
+            
+            // 禁用按钮
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = '📤 上传中...';
+            
+            try {
+                await uploadDocument(formData);
+            } finally {
+                // 恢复按钮
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = '📤 上传文档';
+            }
+        });
+        
+        document.getElementById('listBtn').addEventListener('click', () => {
+            const category = document.getElementById('category').value || 'general';
+            fetchDocuments(category);
+        });
+        
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            fetchUploadConfig();
+        });
+        
+        // 页面加载时获取配置
+        window.addEventListener('load', () => {
+            fetchUploadConfig();
+        });
+    </script>
+</body>
+</html> 
